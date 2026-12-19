@@ -29,13 +29,14 @@ def add_application(company, role, status, applied_on):
 
 def get_applications():
     connection = sqlite3.connect("applications.db")
+    connection.row_factory = sqlite3.Row
     cursor = connection.execute("""
     SELECT * FROM applications
     ORDER BY applied_on DESC;
     """)
     applications = cursor.fetchall()
     connection.close()
-    return applications
+    return [dict(row) for row in applications]
 
 
 if __name__ == "__main__":
