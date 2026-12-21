@@ -38,6 +38,20 @@ def get_applications():
     connection.close()
     return [dict(row) for row in applications]
 
+def update_status(application_id, new_status):
+    connection = sqlite3.connect("applications.db")
+
+    cursor = connection.execute("""
+        UPDATE applications
+        SET status = ?
+        WHERE id = ?;
+    """, (new_status, application_id))
+
+    connection.commit()
+    connection.close()
+
+    return cursor.rowcount
+
 
 if __name__ == "__main__":
     initialize_database()
